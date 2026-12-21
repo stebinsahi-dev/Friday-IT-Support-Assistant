@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FRIDAY is a free, open-source IT support knowledge assistant for common Windows and network troubleshooting.">
+  <meta name="theme-color" content="#101827">
+  <title>FRIDAY — IT Support Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="FRIDAY home">
+        <span class="brand-mark">F</span>
+        <span><strong>FRIDAY</strong><small>IT SUPPORT ASSISTANT</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="status"><i></i><span data-i18n="offline">Knowledge base mode</span></span>
+        <button id="languageToggle" class="button button-quiet" type="button" aria-label="Switch language">മലയാളം</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="eyebrow"><span class="spark">✦</span> YOUR PRACTICAL IT COMPANION</div>
+        <h1 data-i18n="headline">Let's solve your<br><span>IT problem.</span></h1>
+        <p data-i18n="intro">Choose a topic or describe the issue. FRIDAY will guide you through safe, practical troubleshooting steps.</p>
+        <form id="searchForm" class="search-box" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="e.g. Wi-Fi connected but no internet" aria-label="Search IT problems">
+          <button class="button button-primary" type="submit" data-i18n="search">Search</button>
+        </form>
+        <p class="search-hint" data-i18n="searchHint">Try: slow computer, DNS error, Wi-Fi, printer</p>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="browse">BROWSE KNOWLEDGE</span><h2 data-i18n="topics">Troubleshooting topics</h2></div><span id="resultCount" class="result-count">6 guides</span></div>
+        <div class="topic-grid" id="topicGrid">
+          <button class="topic-card active" data-category="all" type="button"><span class="topic-icon">▦</span><strong data-i18n="allTopics">All topics</strong><small data-i18n="allDesc">Browse every guide</small></button>
+          <button class="topic-card" data-category="windows" type="button"><span class="topic-icon">▣</span><strong data-i18n="windows">Windows</strong><small data-i18n="windowsDesc">PC and system issues</small></button>
+          <button class="topic-card" data-category="network" type="button"><span class="topic-icon">⌁</span><strong data-i18n="network">Networking</strong><small data-i18n="networkDesc">Wi-Fi, DNS and DHCP</small></button>
+          <button class="topic-card" data-category="hardware" type="button"><span class="topic-icon">▤</span><strong data-i18n="hardware">Hardware</strong><small data-i18n="hardwareDesc">Printers and devices</small></button>
+        </div>
+      </section>
+
+      <section class="section-block guides-section">
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="stepGuides">STEP-BY-STEP HELP</span><h2 data-i18n="popularGuides">Helpful guides</h2></div><button id="resetFilter" class="text-button" type="button" data-i18n="showAll">Show all</button></div>
+        <div id="guideList" class="guide-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state" hidden><div>⌕</div><h3 data-i18n="noResults">No matching guides</h3><p data-i18n="tryDifferent">Try another search term or choose a different topic.</p></div>
+      </section>
+
+      <section class="notice-card">
+        <span class="notice-icon">ⓘ</span><div><strong data-i18n="safetyTitle">Troubleshooting safely</strong><p data-i18n="safetyText">FRIDAY provides general guidance, not a live diagnosis. Back up important data and check with your IT administrator before changing company devices, permissions, or network settings.</p></div>
+      </section>
+    </main>
+    <footer><span>FRIDAY <span class="muted">v1.0.0</span></span><span data-i18n="footer">Open source · Built for learning and practical IT support</span><a href="https://github.com/stebinsahi_dev/friday-it-support-assistant" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+  </div>
+  <dialog id="guideDialog" class="guide-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><div><span id="dialogCategory" class="eyebrow"></span><h2 id="dialogTitle"></h2></div><button id="closeDialog" class="close-button" type="button" aria-label="Close">×</button></div>
+    <p id="dialogSummary" class="dialog-summary"></p>
+    <h3 data-i18n="recommendedSteps">Recommended steps</h3>
+    <ol id="dialogSteps" class="steps-list"></ol>
+    <div class="dialog-note"><strong data-i18n="stillIssue">Still having the issue?</strong><p data-i18n="escalate">Record any error message and contact your IT support team. Avoid sharing passwords or sensitive information.</p></div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
