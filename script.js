@@ -125,17 +125,17 @@ form.addEventListener("submit", async (event) => {
       buffer = events.pop() || "";
 
       for (const eventData of events) {
-        const dataLine = eventData
-          .split(/\r?\n/)
-          .find(line => line.startsWith("data:"));
+        const dataLine = event
+  .split("\n")
+  .find(line => line.trim().startsWith("data:"));
 
-        if (!dataLine) continue;
+if (!dataLine) continue;
 
-        const jsonText = dataLine.slice(5).trim();
+const jsonText = dataLine.trim().slice(5).trim();
 
-        if (!jsonText || jsonText === "[DONE]") continue;
+if (!jsonText || jsonText === "[DONE]") continue;
 
-        const chunk = JSON.parse(jsonText);
+const chunk = JSON.parse(jsonText);
 
         if (chunk.error) {
           throw new Error(chunk.error.message || "Gemini stream error.");
