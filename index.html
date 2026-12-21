@@ -65,5 +65,36 @@
     <div class="dialog-note"><strong data-i18n="stillIssue">Still having the issue?</strong><p data-i18n="escalate">Record any error message and contact your IT support team. Avoid sharing passwords or sensitive information.</p></div>
   </dialog>
   <script src="script.js"></script>
+  
+<!-- FRIDAY AI CHAT -->
+<section class="friday-ai" id="fridayAI">
+  <div class="friday-ai-header">
+    <div>
+      <h2>Ask FRIDAY AI</h2>
+      <p>Your personal IT support assistant</p>
+    </div>
+    <span class="friday-status">● Online</span>
+  </div>
+
+  <div class="friday-chat-messages" id="fridayMessages" aria-live="polite">
+    <div class="friday-message bot">
+      Hi! I'm FRIDAY. How can I help you with your IT problem today?
+    </div>
+  </div>
+
+  <form id="fridayChatForm" class="friday-chat-form">
+    <input
+      type="text"
+      id="fridayInput"
+      placeholder="Describe your IT problem..."
+      autocomplete="off"
+      required
+    />
+    <button type="submit" id="fridaySend">Send</button>
+  </form>
+  <p class="friday-ai-note">FRIDAY AI can make mistakes. Verify important technical changes.</p>
+</section>
+<!-- END FRIDAY AI CHAT -->
+
 </body>
 </html>
