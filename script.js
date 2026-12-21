@@ -37,15 +37,20 @@ renderText();renderGuides();
 
 // ===== FRIDAY AI CONNECTION =====
 
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("fridayChatForm");
   const input = document.getElementById("fridayInput");
   const messages = document.getElementById("fridayMessages");
   const sendButton = document.getElementById("fridaySend");
 
-  if (!form || !input || !messages || !sendButton) return;
+  if (!form || !input || !messages || !sendButton) {
+    console.error("FRIDAY chat elements not found.");
+    return;
+  }
 
-  const API_URL = "https://friday-it-support-api.stebinsahi16.workers.dev";
+  const API_URL =
+    "https://friday-it-support-api.stebinsahi16.workers.dev";
 
   function addMessage(text, type) {
     const message = document.createElement("div");
@@ -56,122 +61,131 @@ document.addEventListener("DOMContentLoaded", () => {
     return message;
   }
 
-  
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  const question = input.value.trim();
-  if (!question) return;
+    const question = input.value.trim();
 
-  addMessage(question, "user");
-  input.value = "";
+    if (!question || sendButton.disabled) return;
 
-  sendButton.disabled = true;
-  sendButton.textContent = "Thinking...";
+    addMessage(question, "user");
+    input.value = "";
 
-  const loading = addMessage("FRIDAY is thinking...", "bot");
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
 
-  try {
-    const selectedLanguage =
-      typeof language !== "undefined" && language === "ml"
-        ? "Malayalam"
-        : "English";
+    const loading = addMessage("FRIDAY is thinking...", "bot");
 
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        question:
-          "Reply in " + selectedLanguage +
-          ". You are FRIDAY, a helpful IT support assistant. " +
-          "Give clear, safe, step-by-step technical guidance. " +
-          "User question: " + question
-      })
-    });
+    try {
+      const selectedLanguage =
+        typeof language !== "undefined" && language === "ml"
+          ? "Malayalam"
+          : "English";
 
-    if (!response.ok) {
-      let errorMessage = "Request failed.";
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          question:
+            "Reply in " + selectedLanguage +
+            ". You are FRIDAY, a helpful IT support assistant. " +
+            "Give clear, safe, step-by-step technical guidance. " +
+            "User question: " + question
+        })
+      });
 
-      try {
-        const errorData = await response.json();
-        errorMessage = errorData.error || errorMessage;
-      } catch (_) {}
+      if (!response.ok) {
+        let errorMessage = "Request failed.";
 
-      throw new Error(errorMessage);
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData.error || errorMessage;
+        } catch (_) {}
+
+        throw new Error(errorMessage);
+      }
+
+      if (!response.body) {
+        throw new Error("Streaming response unavailable.");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      let buffer = "";
+      let answer = "";
+
+      function processEvent(eventData) {
+        const dataLine = eventData
+          .split(/\r?\n/)
+          .find(line => line.startsWith("data:"));
+
+        if (!dataLine) return;
+
+        const jsonText = dataLine.slice(5).trim();
+
+        if (!jsonText || jsonText === "[DONE]") return;
+
+        const chunk = JSON.parse(jsonText);
+
+        if (chunk.error) {
+          throw new Error(
+            chunk.error.message || "Gemini stream error."
+          );
+        }
+
+        const text =
+          chunk.candidates?.[0]?.content?.parts
+            ?.map(part => part.text || "")
+            .join("") || "";
+
+        if (text) {
+          answer += text;
+          loading.textContent = answer;
+          messages.scrollTop = messages.scrollHeight;
+        }
+      }
+
+      loading.textContent = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+
+        const events = buffer.split(/\r?\n\r?\n/);
+        buffer = events.pop() || "";
+
+        for (const eventData of events) {
+          processEvent(eventData);
+        }
+      }
+
+      buffer += decoder.decode();
+
+      if (buffer.trim()) {
+        processEvent(buffer);
+      }
+
+      if (!answer) {
+        loading.textContent =
+          "FRIDAY returned an empty response.";
+      }
+
+    } catch (error) {
+      console.error("FRIDAY AI error:", error);
+      loading.textContent = "FRIDAY error: " + error.message;
+
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send";
+      input.focus();
     }
+  });
 
-    if (!response.body) {
-      throw new Error("Streaming response unavailable.");
-    }
-
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-
-    let buffer = "";
-    let answer = "";
-
-    loading.textContent = "";
-
-    while (true) {
-      const { value, done } = await reader.read();
-
-      if (done) break;
-
-      buffer += decoder.decode(value, { stream: true });
-
-      const events = buffer.split(/\r?\n\r?\n/);
-      buffer = events.pop() || "";
-
-      for (const eventData of events) {
-        const dataLine = event
-  .split("\n")
-  .find(line => line.trim().startsWith("data:"));
-
-if (!dataLine) continue;
-
-for (const eventData of events) {
-  const dataLine = eventData
-    .split(/\r?\n/)
-    .find(line => line.trim().startsWith("data:"));
-
-  if (!dataLine) continue;
-
-  const jsonText = dataLine.trim().slice(5).trim();
-
-  if (!jsonText || jsonText === "[DONE]") continue;
-
-  const chunk = JSON.parse(jsonText);
-
-  if (chunk.error) {
-    throw new Error(chunk.error.message || "Gemini stream error.");
-  }
-
-  const text =
-    chunk.candidates?.[0]?.content?.parts
-      ?.map(part => part.text || "")
-      .join("") || "";
-
-  if (text) {
-    answer += text;
-    loading.textContent = answer;
-    messages.scrollTop = messages.scrollHeight;
-  }
-}
-    }
-
-    if (!answer) {
-      loading.textContent = "FRIDAY returned an empty response.";
-    }
-
-  } catch (error) {
-    console.error("FRIDAY AI error:", error);
-    loading.textContent = "FRIDAY error: " + error.message;
-
-  } finally {
-    sendButton.disabled = false;
-    sendButton.textContent = "Send";
-    input.focus();
-  }
+  console.log("FRIDAY chat initialized successfully.");
 });
