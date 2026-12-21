@@ -34,3 +34,83 @@ $('closeDialog').addEventListener('click',()=>$('guideDialog').close());
 $('guideDialog').addEventListener('close',()=>{if(lastFocusedElement&&typeof lastFocusedElement.focus==='function')lastFocusedElement.focus()});
 $('guideDialog').addEventListener('click',e=>{if(e.target===$('guideDialog'))$('guideDialog').close()});
 renderText();renderGuides();
+
+// ===== FRIDAY AI CONNECTION =====
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("fridayChatForm");
+  const input = document.getElementById("fridayInput");
+  const messages = document.getElementById("fridayMessages");
+  const sendButton = document.getElementById("fridaySend");
+
+  if (!form || !input || !messages || !sendButton) return;
+
+  const API_URL = "https://friday-it-support-api.stebinsahi16.workers.dev";
+
+  function addMessage(text, type) {
+    const message = document.createElement("div");
+    message.className = "friday-message " + type;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+    return message;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const question = input.value.trim();
+    if (!question) return;
+
+    addMessage(question, "user");
+    input.value = "";
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
+
+    const loading = addMessage("FRIDAY is thinking...", "bot");
+
+    try {
+      const selectedLanguage =
+        typeof language !== "undefined" && language === "ml"
+          ? "Malayalam"
+          : "English";
+
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          question:
+            "Reply in " + selectedLanguage +
+            ". You are FRIDAY, a helpful IT support assistant. " +
+            "Give clear, safe, step-by-step technical guidance. " +
+            "User question: " + question
+        })
+      });
+
+      const data = await response.json();
+      loading.remove();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+      }
+
+      addMessage(data.answer || "I couldn't generate an answer.", "bot");
+
+    } catch (error) {
+      loading.remove();
+      addMessage(
+        "Sorry, I couldn't connect to FRIDAY AI. Please try again.",
+        "bot"
+      );
+      console.error("FRIDAY AI error:", error);
+
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = "Send";
+      input.focus();
+    }
+  });
+});
+
