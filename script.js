@@ -99,12 +99,9 @@ document.addEventListener("DOMContentLoaded", () => {
       addMessage(data.answer || "I couldn't generate an answer.", "bot");
 
     } catch (error) {
-      loading.remove();
-      addMessage(
-        "Sorry, I couldn't connect to FRIDAY AI. Please try again.",
-        "bot"
-      );
-      console.error("FRIDAY AI error:", error);
+  loading.remove();
+  addMessage("FRIDAY error: " + error.message, "bot");
+  console.error("FRIDAY AI error:", error);
 
     } finally {
       sendButton.disabled = false;
