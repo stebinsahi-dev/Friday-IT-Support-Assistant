@@ -1,68 +1,40 @@
-FRIDAY – IT Support Assistant
+# FRIDAY – IT Support Assistant
 
-An open-source bilingual IT troubleshooting knowledge base designed to help students, IT support engineers, and everyday computer users solve common technical problems.
+FRIDAY is a free, open-source bilingual (English and Malayalam) IT troubleshooting knowledge base for learners, helpdesk teams, and everyday computer users. It provides practical, safety-conscious guides; it does not perform live device diagnosis.
 
-Live Demo: https://stebinsahi-dev.github.io/Friday-IT-Support-Assistant/
+**Live demo:** https://stebinsahi-dev.github.io/Friday-IT-Support-Assistant/
 
-Features
+## Features
+- English and Malayalam interface and troubleshooting steps.
+- Searchable guides for Windows, networking, hardware, Active Directory account issues, and Microsoft 365 / Outlook.
+- Safe, step-by-step guidance with escalation advice.
+- Responsive layout and keyboard-accessible controls.
+- No account, API key, build process, or server required.
 
-- English and Malayalam language support.
-- Windows troubleshooting guides.
-- Network troubleshooting: Wi-Fi, DNS, DHCP and IP addressing.
-- Hardware and printer troubleshooting.
-- Step-by-step troubleshooting instructions.
-- Searchable knowledge base.
-- Responsive web interface.
-- Works without an AI API or account.
+## Run locally
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
 
-Technology Stack
+## Project files
+- `index.html` – page structure and content containers.
+- `style.css` – responsive visual design.
+- `script.js` – guide data, search, filtering, language switching, and dialogs.
+- `LICENSE` – MIT License.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GitHub Pages
+## Contributing
+Contributions are welcome. Please open an issue before substantial changes. Useful contributions include verified troubleshooting steps, Malayalam translation improvements, accessibility fixes, bug reports, and new guides. Never include passwords, personal data, or confidential company information in issues or pull requests.
 
-Getting Started
+## Safety
+FRIDAY offers general educational information, not a live diagnosis or a replacement for an organization's IT policies. Do not change managed devices, permissions, or network settings without authorization. Never share passwords, MFA codes, or recovery codes.
 
-1. Clone this repository.
-2. Open "index.html" in your browser.
-3. Start exploring the troubleshooting guides.
+## Roadmap
+- [x] v1.0 knowledge-base foundation.
+- [x] v1.1 expanded guides, search normalization, accessibility and documentation improvements.
+- [ ] v2.0 optional AI assistant integration (with clear privacy and API-key handling).
+- [ ] Community-reviewed guides and automated tests.
 
-No installation or API key is required.
+## License
+MIT. See [LICENSE](LICENSE).
 
-Project Structure
-
-- "index.html" – Application structure.
-- "style.css" – User interface and styling.
-- "script.js" – Search, language switching and troubleshooting logic.
-- "LICENSE" – MIT License.
-
-Project Goals
-
-FRIDAY aims to make practical IT troubleshooting knowledge more accessible, especially for Malayalam-speaking users and beginners entering IT support careers.
-
-Contributing
-
-Contributions are welcome!
-
-You can help by:
-
-- Adding verified troubleshooting guides.
-- Improving Malayalam translations.
-- Reporting bugs.
-- Improving accessibility.
-- Suggesting useful features.
-
-Please open an issue before making major changes.
-
-Safety
-
-FRIDAY provides general educational guidance, not live system diagnosis. Always follow your organization's IT policies and avoid sharing passwords or confidential information.
-
-License
-
-This project is licensed under the MIT License.
-
-Maintainer
-
+## Maintainer
 GitHub: https://github.com/stebinsahi-dev
