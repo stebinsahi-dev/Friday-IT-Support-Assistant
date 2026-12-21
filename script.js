@@ -131,27 +131,34 @@ form.addEventListener("submit", async (event) => {
 
 if (!dataLine) continue;
 
-const jsonText = dataLine.trim().slice(5).trim();
+for (const eventData of events) {
+  const dataLine = eventData
+    .split(/\r?\n/)
+    .find(line => line.trim().startsWith("data:"));
 
-if (!jsonText || jsonText === "[DONE]") continue;
+  if (!dataLine) continue;
 
-const chunk = JSON.parse(jsonText);
+  const jsonText = dataLine.trim().slice(5).trim();
 
-        if (chunk.error) {
-          throw new Error(chunk.error.message || "Gemini stream error.");
-        }
+  if (!jsonText || jsonText === "[DONE]") continue;
 
-        const text =
-          chunk.candidates?.[0]?.content?.parts
-            ?.map(part => part.text || "")
-            .join("") || "";
+  const chunk = JSON.parse(jsonText);
 
-        if (text) {
-          answer += text;
-          loading.textContent = answer;
-          messages.scrollTop = messages.scrollHeight;
-        }
-      }
+  if (chunk.error) {
+    throw new Error(chunk.error.message || "Gemini stream error.");
+  }
+
+  const text =
+    chunk.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("") || "";
+
+  if (text) {
+    answer += text;
+    loading.textContent = answer;
+    messages.scrollTop = messages.scrollHeight;
+  }
+}
     }
 
     if (!answer) {
